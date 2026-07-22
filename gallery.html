@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thư viện ảnh tương tác</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f1ea;
+    margin: 0;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  h1 {
+    color: #2b2b2b;
+    margin-bottom: 10px;
+  }
+
+  p.subtitle {
+    color: #555;
+    margin-bottom: 30px;
+  }
+
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .gallery img {
+    width: 250px;
+    height: 180px;
+    object-fit: cover;
+    border: 4px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  /* Trạng thái được kích hoạt bởi onmouseover / onfocus (qua JS thêm class "active") */
+  .gallery img.active {
+    transform: scale(1.05);
+    border-color: #d97757;
+  }
+
+  /* Đường viền tiêu điểm rõ ràng khi di chuyển bằng bàn phím (Tab) */
+  .gallery img:focus {
+    outline: 3px solid #2b6cb0;
+    outline-offset: 3px;
+  }
+
+  #caption {
+    margin-top: 25px;
+    min-height: 24px;
+    font-size: 18px;
+    color: #2b2b2b;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Thư viện ảnh tương tác</h1>
+  <p class="subtitle">Di chuột hoặc dùng phím Tab để xem chú thích của từng ảnh</p>
+
+  <div class="gallery">
+    <img src="https://picsum.photos/seed/mountain/250/180" alt="Dãy núi phủ tuyết vào lúc hoàng hôn" data-caption="Dãy núi phủ tuyết vào lúc hoàng hôn">
+    <img src="https://picsum.photos/seed/beach/250/180" alt="Bãi biển cát trắng với sóng vỗ nhẹ" data-caption="Bãi biển cát trắng với sóng vỗ nhẹ">
+    <img src="https://picsum.photos/seed/forest/250/180" alt="Con đường mòn xuyên qua rừng thông xanh" data-caption="Con đường mòn xuyên qua rừng thông xanh">
+    <img src="https://picsum.photos/seed/city/250/180" alt="Đường phố thành thị về đêm với ánh đèn neon" data-caption="Đường phố thành thị về đêm với ánh đèn neon">
+    <img src="https://picsum.photos/seed/desert/250/180" alt="Cồn cát sa mạc dưới bầu trời trong xanh" data-caption="Cồn cát sa mạc dưới bầu trời trong xanh">
+    <img src="https://picsum.photos/seed/lake/250/180" alt="Hồ nước yên tĩnh phản chiếu bầu trời buổi sáng" data-caption="Hồ nước yên tĩnh phản chiếu bầu trời buổi sáng">
+  </div>
+
+  <p id="caption"></p>
+
+<script>
+  // Lấy tất cả các ảnh trong thư viện
+  const images = document.querySelectorAll(".gallery img");
+  const caption = document.getElementById("caption");
+
+  // Hàm dùng chung để hiển thị chú thích và đánh dấu ảnh đang chọn
+  function showCaption(event) {
+    const img = event.target;
+    img.classList.add("active");
+    caption.textContent = img.dataset.caption;
+  }
+
+  // Hàm dùng chung để xoá chú thích khi rời khỏi ảnh
+  function hideCaption(event) {
+    const img = event.target;
+    img.classList.remove("active");
+    caption.textContent = "";
+  }
+
+  // --- Sự kiện chuột (đã có sẵn) ---
+  images.forEach(function (img) {
+    img.addEventListener("mouseover", showCaption);
+    img.addEventListener("mouseleave", hideCaption);
+  });
+
+  // --- Sự kiện bàn phím: cùng mẫu với mouseover / mouseleave ---
+  // onfocus tương đương với mouseover, onblur tương đương với mouseleave
+  images.forEach(function (img) {
+    img.addEventListener("focus", showCaption);
+    img.addEventListener("blur", hideCaption);
+  });
+
+  // --- Thêm thuộc tính tabindex cho từng ảnh khi trang tải xong ---
+  function addTabFocus() {
+    console.log("addTabFocus() đã được kích hoạt"); // xác nhận sự kiện onload chạy
+
+    for (let i = 0; i < images.length; i++) {
+      images[i].setAttribute("tabindex", "0");
+      console.log("Đã thêm tabindex cho ảnh " + (i + 1) + ": " + images[i].alt);
+    }
+  }
+
+  window.addEventListener("load", addTabFocus);
+</script>
+
+</body>
+</html>
